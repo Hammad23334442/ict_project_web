@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - FitGear Pro</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f9fafb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+  
+    .site-header {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-image {
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 40px;
+      color: #d1d5db;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-item {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-item:hover {
+      color: white;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #d1d5db;
+    }
+
+    .action-link {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .action-link:hover {
+      color: white;
+    }
+
+    .badge-number {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-number.hidden {
+      display: none;
+    }
+
+    
+    .page-content {
+      padding-top: 128px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    
+    .checkout-header {
+      margin-bottom: 32px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin: 0;
+      color: #111827;
+    }
+
+    .step-indicator {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+
+    .progress-bar-wrapper {
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #111827;
+      width: 100%;
+      transition: width 0.3s;
+    }
+
+    .steps-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+
+    .step-done {
+      color: #10b981;
+    }
+
+    .step-active {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: white;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .card-inner {
+      padding: 16px;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .section-heading i {
+      margin-right: 8px;
+    }
+
+  
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .input-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: white;
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+
+  
+    .payment-tabs {
+      margin-bottom: 16px;
+      border: none;
+    }
+
+    .payment-tabs .nav-item {
+      margin-right: 8px;
+    }
+
+    .payment-tabs .nav-link {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      color: #6b7280;
+      padding: 10px 16px;
+      transition: all 0.2s;
+    }
+
+    .payment-tabs .nav-link:hover {
+      border-color: #111827;
+      color: #111827;
+    }
+
+    .payment-tabs .nav-link.active {
+      background: #111827;
+      color: white;
+      border-color: #111827;
+    }
+
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-image {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .item-details h6 {
+      margin-bottom: 4px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #111827;
+    }
+
+    .item-details small {
+      color: #6b7280;
+      font-size: 0.75rem;
+    }
+
+    .item-right {
+      text-align: right;
+    }
+
+    .item-price {
+      margin: 0;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .summary-label {
+      color: #6b7280;
+    }
+
+    .summary-value {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .summary-value.free {
+      color: #10b981;
+    }
+
+    .divider-line {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 16px 0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .total-label {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .total-amount {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    
+    .primary-button {
+      width: 100%;
+      padding: 12px;
+      background: #111827;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 12px;
+    }
+
+    .primary-button:hover {
+      background: #1f2937;
+    }
+
+    .primary-button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      width: 100%;
+      padding: 10px;
+      background: white;
+      color: #6b7280;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .secondary-button:hover {
+      border-color: #111827;
+      color: #111827;
+    }
+
+    
+    .info-alert {
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 16px;
+      color: #1e40af;
+      font-size: 0.875rem;
+    }
+
+    .info-alert i {
+      margin-right: 8px;
+    }
+
+    
+    .page-footer {
+      padding: 64px 0;
+      color: #d1d5db;
+      background: #15142B;
+      margin-top: 80px;
+    }
+
+    .footer-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .footer-heading {
+      color: white;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-text {
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-list li {
+      margin-bottom: 8px;
+      color: #9ca3af;
+    }
+
+    .footer-list a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-list a:hover {
+      color: white;
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-top: 40px;
+    }
+
+    
+    @media (max-width: 767px) {
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .card-inner {
+        padding: 16px;
+      }
+
+      .item-left {
+        gap: 8px;
+      }
+
+      .item-image {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+
+    .spinner-small {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.6s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-box">
+      <a href="home.html" style="display: flex; align-items: center; gap: 12px;">
+        <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/ChatGPT_Image_Nov_22__2025__03_10_11_PM-removebg-preview%20(1)%201%20(1).png" 
+             alt="FitGear Pro Logo" class="logo-image">
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="home.html" class="nav-item">Home</a>
+      <a href="categories.html" class="nav-item">Categories</a>
+      <a href="topsellers.html" class="nav-item">Top Sellers</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="login.html" class="action-link">
+        <i class="bi bi-person-fill text-xl"></i>
+      </a>
+
+      <a href="cart.html" class="action-link">
+        <i class="bi bi-cart-fill text-xl"></i>
+        <span id="cart-count" class="badge-number hidden">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="checkout-header">
+    <div class="header-row">
+      <h1 class="page-title">Checkout</h1>
+      <div class="step-indicator">Step 3 of 3</div>
+    </div>
+    <div class="progress-bar-wrapper">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="steps-row">
+      <small class="step-done">✓ Cart</small>
+      <small class="step-done">✓ Information</small>
+      <small class="step-active">Payment</small>
+    </div>
+  </div>
+</div>
+
+<main style="padding-left: 24px; padding-right: 24px; padding-bottom: 80px;">
+  <section class="info-card">
+    <div class="card-inner">
+      <h2 class="section-heading">
+        <i class="bi bi-envelope"></i>Contact Information
+      </h2>
+      <div class="form-group">
+        <label for="email" class="input-label">Email</label>
+        <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card">
+    <div class="card-inner">
+      <h2 class="section-heading">
+        <i class="bi bi-truck"></i>Shipping Address
+      </h2>
+      <div class="row">
+        <div class="col-md-6 form-group">
+          <label for="home-address" class="input-label">Home Address</label>
+          <input type="text" id="home-address" class="form-input" placeholder="123 Main St" required>
+        </div>
+        <div class="col-md-6 form-group">
+          <label for="state" class="input-label">State</label>
+          <select id="state" class="form-select" required>
+            <option value="">Select State</option>
+            <option value="CA">California</option>
+            <option value="NY">New York</option>
+            <option value="TX">Texas</option>
+            <option value="FL">Florida</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="zip-code" class="input-label">Zip Code</label>
+        <input type="text" id="zip-code" class="form-input" placeholder="12345" required>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card">
+    <div class="card-inner">
+      <h2 class="section-heading">
+        <i class="bi bi-credit-card"></i>Payment Information
+      </h2>
+      
+      <ul class="nav nav-pills payment-tabs" id="paymentMethod" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="card-tab" data-bs-toggle="pill" data-bs-target="#card" type="button">
+            <i class="bi bi-credit-card-2-front me-1"></i> Credit Card
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="paypal-tab" data-bs-toggle="pill" data-bs-target="#paypal" type="button">
+            <i class="bi bi-paypal me-1"></i> PayPal
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="paymentMethodContent">
+        <div class="tab-pane fade show active" id="card" role="tabpanel">
+          <div class="form-group">
+            <label for="cardholder-name" class="input-label">Cardholder Name</label>
+            <input type="text" id="cardholder-name" class="form-input" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="card-number" class="input-label">Card Number</label>
+            <div class="input-group">
+              <input type="text" id="card-number" class="form-control form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              <span class="input-group-text">
+                <i class="bi bi-credit-card-2-back"></i>
+              </span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label for="expiry-date" class="input-label">Expiry Date</label>
+              <input type="text" id="expiry-date" class="form-input" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="col-md-6 form-group">
+              <label for="cvv" class="input-label">CVV</label>
+              <div class="input-group">
+                <input type="text" id="cvv" class="form-control form-input" placeholder="123" maxlength="3" required>
+                <span class="input-group-text" data-bs-toggle="tooltip" title="3-digit security code">
+                  <i class="bi bi-question-circle"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="paypal" role="tabpanel">
+          <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            You will be redirected to PayPal to complete your payment.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-alert">
+        <i class="bi bi-shield-lock"></i>
+        Your payment information is secure and encrypted
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card">
+    <div class="card-inner">
+      <h2 class="section-heading">Order Summary</h2>
+
+      <div id="order-items"></div>
+
+      <div class="divider-line"></div>
+
+      <div class="summary-row">
+        <span class="summary-label">Subtotal</span>
+        <span id="subtotal" class="summary-value">$0.00</span>
+      </div>
+      
+      <div class="summary-row">
+        <span class="summary-label">Shipping</span>
+        <span class="summary-value free">Free</span>
+      </div>
+      
+      <div class="summary-row">
+        <span class="summary-label">Tax (10%)</span>
+        <span id="tax" class="summary-value">$0.00</span>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="total-row">
+        <span class="total-label">Total</span>
+        <span id="total" class="total-amount">$0.00</span>
+      </div>
+
+      <button id="confirm-payment-btn" class="primary-button">
+        <i class="bi bi-lock-fill me-2"></i>Confirm & Pay
+      </button>
+
+      <div class="text-center">
+        <small class="text-muted">
+          <i class="bi bi-arrow-left me-1"></i>
+          <a href="cart.html" class="text-muted text-decoration-none">Return to cart</a>
+        </small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="footer-wrapper">
+    <div class="row">
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="footer-heading">About FitGear Pro</h3>
+        <p class="footer-text">
+          Your one-stop shop for premium fitness and sports equipment.
+        </p>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-list">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="footer-heading">Contact Us</h3>
+        <ul class="footer-list">
+          <li>1-800-FITGEAR</li>
+          <li>support@fitgearpro.com</li>
+          <li>123 Fitness Ave, CA</li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="footer-heading">Follow Us</h3>
+        <div class="social-icons">
+          <span>Instagram</span>
+          <span>Twitter</span>
+          <span>Facebook</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2025 FitGear Pro. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function() {
+  function getCart() {
+    return JSON.parse(localStorage.getItem('cart') || '[]');
+  }
+
+  function updateCartCount() {
+    const cart = getCart();
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountEl = document.getElementById('cart-count');
+    
+    if (count > 0) {
+      cartCountEl.textContent = count;
+      cartCountEl.classList.remove('hidden');
+    } else {
+      cartCountEl.classList.add('hidden');
+    }
+  }
+
+  function calculateTotals() {
+    const cart = getCart();
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const tax = subtotal * 0.1; 
+    const total = subtotal + tax;
+
+    document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+  }
+
+  function renderOrderItems() {
+    const cart = getCart();
+    const orderItemsContainer = document.getElementById('order-items');
+    
+    if (cart.length === 0) {
+      orderItemsContainer.innerHTML = '<p class="text-muted">No items in cart</p>';
+      return;
+    }
+
+    orderItemsContainer.innerHTML = cart.map(item => `
+      <div class="order-item">
+        <div class="item-left">
+          <img src="${item.image}" alt="${item.name}" class="item-image">
+          <div class="item-details">
+            <h6>${item.name}</h6>
+            <small>Qty: ${item.quantity}</small>
+          </div>
+        </div>
+        <div class="item-right">
+          <p class="item-price">$${(item.price * item.quantity).toFixed(2)}</p>
+        </div>
+      </div>
+    `).join('');
+
+    calculateTotals();
+  }
+
+  function validateForm() {
+    const email = document.getElementById('email').value.trim();
+    const homeAddress = document.getElementById('home-address').value.trim();
+    const state = document.getElementById('state').value;
+    const zipCode = document.getElementById('zip-code').value.trim();
+    
+    if (!email || !homeAddress || !state || !zipCode) {
+      alert('Please fill in all shipping information');
+      return false;
+    }
+
+    const activeTab = document.querySelector('#paymentMethod .nav-link.active').id;
+    
+    if (activeTab === 'card-tab') {
+      const cardholderName = document.getElementById('cardholder-name').value.trim();
+      const cardNumber = document.getElementById('card-number').value.trim();
+      const expiryDate = document.getElementById('expiry-date').value.trim();
+      const cvv = document.getElementById('cvv').value.trim();
+      
+      if (!cardholderName || !cardNumber || !expiryDate || !cvv) {
+        alert('Please fill in all payment information');
+        return false;
+      }
+
+      if (cardNumber.length < 13) {
+        alert('Please enter a valid card number');
+        return false;
+      }
+
+      if (cvv.length !== 3) {
+        alert('Please enter a valid CVV');
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  function processPayment() {
+    const cart = getCart();
+    
+    if (cart.length === 0) {
+      alert('Your cart is empty');
+      window.location.href = 'cart.html';
+      return;
+    }
+
+    if (!validateForm()) {
+      return;
+    }
+
+    const btn = document.getElementById('confirm-payment-btn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-small"></span>Processing...';
+
+    setTimeout(() => {
+      localStorage.setItem('cart', JSON.stringify([]));
+      alert('Payment successful! Thank you for your order. You will be redirected to the home page.');
+      window.location.href = 'home.html';
+    }, 2000);
+  }
+
+  function formatCardNumber(input) {
+    let value = input.value.replace(/\s/g, '');
+    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+    input.value = formattedValue;
+  }
+
+  function formatExpiryDate(input) {
+    let value = input.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+      value = value.slice(0, 2) + '/' + value.slice(2, 4);
+    }
+    input.value = value;
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+    renderOrderItems();
+
+    const cart = getCart();
+    if (cart.length === 0) {
+      alert('Your cart is empty. Redirecting to shopping...');
+      window.location.href = 'categories.html';
+      return;
+    }
+
+    document.getElementById('confirm-payment-btn').addEventListener('click', processPayment);
+
+    const cardNumberInput = document.getElementById('card-number');
+    if (cardNumberInput) {
+      cardNumberInput.addEventListener('input', function() {
+        formatCardNumber(this);
+      });
+    }
+
+    const expiryDateInput = document.getElementById('expiry-date');
+    if (expiryDateInput) {
+      expiryDateInput.addEventListener('input', function() {
+        formatExpiryDate(this);
+      });
+    }
+
+    const cvvInput = document.getElementById('cvv');
+    if (cvvInput) {
+      cvvInput.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
